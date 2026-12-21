@@ -34,3 +34,15 @@ jobs:
           cd /tmp/complete
           tofu init -backend=false -input=false
           tofu validate
+
+  # Every released version (manifest and vX.Y.Z tags) has its CHANGELOG.md section.
+  changelog:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: bash .github/scripts/check-changelog.sh
